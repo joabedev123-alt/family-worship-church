@@ -1,0 +1,9 @@
+.gold-rule{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.6rem auto}
+.gold-rule::before,.gold-rule::after{content:"";height:2px;width:min(90px,22%);background:linear-gradient(90deg,transparent,var(--gold-metallic),var(--gold-light) 60%,var(--gold-dark))}
+.gold-rule::after{transform:scaleX(-1)}
+.gold-rule svg{width:70px;height:auto;flex:none}
+.gold-band{height:10px;background:var(--gold-gradient-h);border:0}
+.gold-transition{display:block;width:100%;height:auto;margin-bottom:-1px}
+.frame-gold{padding:8px;background:var(--gold-gradient) border-box;border:0;position:relative}
+.frame-gold>*{display:block;width:100%}
+.frame-gold::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,244,227,.55);pointer-events:none}

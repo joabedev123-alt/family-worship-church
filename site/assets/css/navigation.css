@@ -1,0 +1,21 @@
+.fw-nav{display:none}
+@media (min-width:992px){
+  .fw-nav{display:block;height:calc(56*var(--u));background:linear-gradient(180deg,#073b20 0%,#04331b 50%,#022a15 100%);border-bottom:1px solid var(--gold-metallic);position:relative;z-index:25;box-shadow:0 1px 0 rgba(245,207,101,.4)}
+  .fw-nav ul{list-style:none;margin:0 auto;padding:0 calc(34*var(--u)) 0 calc(59*var(--u));max-width:var(--maxw);height:100%;display:flex;justify-content:space-between;align-items:center}
+  .fw-nav li{height:100%;position:relative;display:flex;align-items:center}
+  .fw-nav a{font-family:var(--font-editorial);font-weight:500;font-size:calc(21*var(--u));color:var(--cream);text-decoration:none;display:flex;align-items:center;height:100%;padding:0;transition:color .25s ease,text-shadow .25s ease;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+  .fw-nav a:hover{color:var(--gold-light)}
+  .fw-nav a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:calc(4*var(--u));min-height:3px;background:var(--gold-gradient-h);transform:translateX(-50%);transition:width .3s ease;border-radius:6px 6px 0 0}
+  .fw-nav a:hover::after{width:60%}
+  .fw-nav a[aria-current="page"]{color:var(--gold-light)}
+  .fw-nav a[aria-current="page"]::after{width:calc(78*var(--u));height:calc(10*var(--u));min-height:6px;background:linear-gradient(180deg,#fff1a3,#e5b940 40%,#b47b0b);border-radius:8px 8px 0 0;box-shadow:0 0 8px rgba(245,207,101,.55)}
+}
+/* Offcanvas mobile */
+.fw-offcanvas{background:var(--green-gradient);color:var(--cream);border-left:3px solid var(--gold-primary);max-width:86vw}
+.fw-offcanvas .offcanvas-header{border-bottom:1px solid rgba(212,165,47,.5)}
+.fw-offcanvas .offcanvas-title{font-family:var(--font-heading);color:var(--gold-light);font-size:1.05rem;letter-spacing:.08em}
+.fw-offcanvas .btn-close{filter:invert(1) sepia(1) saturate(4) hue-rotate(5deg)}
+.fw-offcanvas ul{list-style:none;padding:0;margin:0}
+.fw-offcanvas li a{display:block;padding:.95rem 1.2rem;font-family:var(--font-editorial);font-size:1.2rem;color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(212,165,47,.25)}
+.fw-offcanvas li a:hover,.fw-offcanvas li a[aria-current="page"]{color:var(--gold-light);background:rgba(245,207,101,.08);border-left:4px solid var(--gold-primary)}
+.fw-offcanvas .offcanvas-body{padding:0}

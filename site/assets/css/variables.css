@@ -1,0 +1,14 @@
+:root{
+  --green-darkest:#002512;--green-deep:#04331b;--green-primary:#073b20;--green-heading:#062c1a;--green-leaf:#24532a;
+  --gold-dark:#986008;--gold-metallic:#c38b18;--gold-primary:#d4a52f;--gold-light:#f5cf65;--gold-highlight:#ffeaa1;
+  --cream:#fff4e3;--cream-secondary:#f8ead3;--beige:#efe0c5;--warm-white:#fffcf6;
+  --gold-gradient:linear-gradient(180deg,#fff1a3 0%,#e5b940 22%,#b47b0b 48%,#f4cb58 72%,#9a650a 100%);
+  --gold-gradient-h:linear-gradient(90deg,#9a650a 0%,#f4cb58 30%,#fff1a3 50%,#e5b940 70%,#9a650a 100%);
+  --gold-text:linear-gradient(180deg,#e8b936 0%,#b57b07 28%,#f8d66a 52%,#d3a02b 67%,#8e5904 100%);
+  --green-gradient:linear-gradient(180deg,#0a4a28 0%,#04331b 55%,#002512 100%);
+  --font-heading:"Cinzel",Georgia,serif;--font-editorial:"Playfair Display",Georgia,serif;
+  --font-body:"Lora",Georgia,serif;--font-functional:"Inter",Arial,sans-serif;
+  /* unidade de escala: 1u = 1px na referência de 1280px */
+  --u:calc(min(100vw,1600px)/1280);
+  --maxw:1600px;
+}

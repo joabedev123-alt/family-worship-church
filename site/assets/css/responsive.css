@@ -1,0 +1,37 @@
+@media (max-width:991px){
+  .sec{padding:3.2rem 0}
+  .fw-header__logo img{width:132px}
+}
+@media (max-width:420px){
+  .btn-fw{white-space:normal;text-align:center}
+  .btn-watch{font-size:.85rem;padding:.35rem .7rem}
+  .fw-header__logo img{width:104px}
+}
+@media (min-width:1601px){
+  .fw-hero{background:radial-gradient(ellipse at 18% 40%,#fffdf8 0%,#fff6e8 45%,#f9e8cd 100%)}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:rgba(212,165,47,.25)}
+.fw-form .form-control,.fw-form .form-select{font-size:1rem;min-height:48px}
+.fw-header{padding-top:env(safe-area-inset-top)}
+.fw-footer__bottom{padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+.back-top{bottom:calc(1rem + env(safe-area-inset-bottom))}
+.fw-footer a,.fw-offcanvas a,.contact-list a{min-height:32px}
+@media (max-width:991px){
+  .btn-fw{width:100%;max-width:380px}
+  .btn-row{flex-direction:column;align-items:stretch}
+  .center .btn-row{align-items:center}
+  .btn-row .btn-fw{width:100%;max-width:420px}
+  .fw-footer ul{gap:.2rem}.fw-footer li a{display:inline-block;padding:.45rem 0}
+  .fw-form{padding:1.3rem}
+  .service-card{padding:1.5rem 1.1rem}
+  .map-embed{aspect-ratio:4/3}
+  .wrap{padding:0 1.1rem}
+  .sec-title{overflow-wrap:anywhere}
+  .photo-slot{aspect-ratio:16/10}
+  .page-hero__inner{padding:1.8rem 1.1rem}
+  .page-hero .orn-tl{width:70px}
+  .lightbox{padding:.8rem}
+  .lightbox .lb-prev{left:.4rem}.lightbox .lb-next{right:.4rem}
+}
+@media (max-width:991px) and (min-width:600px){.hero-actions .btn-fw{width:auto}}
