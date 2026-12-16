@@ -1,3 +1,6 @@
 WhatsApp Image*
 node_modules/
 .vercel/
+
+.vercel
+.env*
