@@ -240,6 +240,7 @@ const galleryBlock = (c, n = 6) => C.gallery.length
   ? `<div class="gallery-grid">${C.gallery.slice(0, n).map((g) => `<a href="${c.b}${esc(g.src)}" data-lightbox data-cat="${esc(g.category || "")}" data-alt="${esc(g.alt)}"><img src="${c.b}${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></a>`).join("")}</div>`
   : `<div class="gallery-grid">${Array.from({ length: n }, () => slot("bi-camera", c.t("Fotografia autorizada em breve", "Authorized photo coming soon"))).join("")}</div>`;
 const pillars = (c, withText = false) => `<div class="pillars">${[["bi-music-note-beamed", c.t("Adorar", "Worship"), c.t("Adoração e comunhão em nossos cultos.", "Worship and fellowship in our services.")], ["bi-book", c.t("Crescer na fé", "Grow in faith"), c.t("Crescimento espiritual ao longo da jornada.", "Spiritual growth along the journey.")], ["bi-heart", c.t("Viver em família", "Live as a family"), c.t("Relacionamentos fortalecidos em comunidade.", "Relationships strengthened in community.")]].map(([i, t, d]) => `<div class="pillar"><i class="bi ${i}" aria-hidden="true"></i><h3>${t}</h3>${withText ? `<p>${d}</p>` : ""}</div>`).join("")}</div>`;
+const churchPhoto = (c) => `<img class="church-photo" src="${c.b}assets/images/church/igreja-interior-800.webp" srcset="${c.b}assets/images/church/igreja-interior-800.webp 800w, ${c.b}assets/images/church/igreja-interior.webp 1272w" sizes="(max-width: 991px) 92vw, 560px" width="1272" height="540" alt="${c.t("Interior da Family Worship Church: salão de culto com a cruz iluminada ao centro", "Inside Family Worship Church: the sanctuary with the illuminated cross at the center")}" loading="lazy" decoding="async">`;
 const pastorFrame = (c) => `<div class="frame-gold"><div class="pastor-frame"><img src="${c.b}assets/images/pastors/pastores-header.webp" width="516" height="388" alt="${esc(C.pastors.first)} ${c.t("e", "and")} ${esc(C.pastors.second)}" loading="lazy"></div></div>`;
 const consent = (c, t) => `<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="consentimento" name="consentimento" required><label class="form-check-label fw-normal" for="consentimento">${t} <span class="req">*</span></label></div>`;
 const creedList = (c) => `<div class="creed">${K.creed.map((it, i) => { const [t, d, r] = it[c.lang]; return `<details class="creed-item"><summary><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(t)}</span></summary><div class="creed-body"><p>${esc(d)}</p><p class="ref"><i class="bi bi-book"></i> ${esc(r)}</p></div></details>`; }).join("")}</div>`;
@@ -273,7 +274,7 @@ function homeBody(c) {
 ${infoBar(c)}
 
 <section class="sec sec--cream" id="bem-vindo"><div class="wrap"><div class="split">
-  <div class="reveal"><div class="frame-gold">${crossPhoto(c, c.t("Cruz ao nascer do sol — imagem provisória até a fotografia institucional ser enviada", "Cross at sunrise — temporary image until the institutional photo is provided"))}</div></div>
+  <div class="reveal"><div class="frame-gold">${churchPhoto(c)}</div></div>
   <div class="reveal">
     <span class="eyebrow">${c.t("Uma igreja para toda a família", "A church for the whole family")}</span>
     <h2 class="sec-title">${c.t("Seja bem-vindo à Family Worship Church.", "Welcome to Family Worship Church.")}</h2>${rule}
@@ -371,7 +372,7 @@ def({ file: "quem-somos.html", key: "quem",
   body: (c) => `${pageHero(c, c.t("Conheça a Family Worship Church.", "Get to know Family Worship Church."), c.t(esc(C.slogan), "A place to worship, grow in faith and live as a family."), [[c.t("Quem Somos", "About Us")]])}
 <section class="sec sec--cream"><div class="wrap"><div class="split">
   <div class="reveal"><span class="eyebrow">${c.t("Apresentação", "Welcome")}</span><h2 class="sec-title">${c.t("Seja bem-vindo à Family Worship Church", "Welcome to Family Worship Church")}</h2>${rule}${c.P(K.welcome[c.lang])}</div>
-  <div class="reveal"><div class="frame-gold">${slot("bi-camera", c.t("Fotografia institucional da igreja — em breve", "Church photo — coming soon"))}</div></div></div></div></section>
+  <div class="reveal"><div class="frame-gold">${churchPhoto(c)}</div></div></div></div></section>
 <section class="sec sec--white" id="historia"><div class="wrap"><div class="reveal"><span class="eyebrow">${c.t("Nossa história", "Our story")}</span><h2 class="sec-title">${c.t("Nossa História", "Our History")}</h2>${rule}<div class="prose">${c.P(K.history[c.lang])}</div></div></div></section>
 <section class="sec sec--cream2"><div class="wrap center reveal">${heading(c.t("Identidade", "Identity"), c.t("Missão e valores", "Mission and values"))}
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><article class="fw-card text-start"><div class="fw-card__body"><h3>${c.t("Nossa Missão", "Our Mission")}</h3><p>${esc(K.mission[c.lang])}</p></div></article>
