@@ -1,11 +1,8 @@
 @media (max-width:991px){
   .sec{padding:3.2rem 0}
-  .fw-header__logo img{width:132px}
 }
 @media (max-width:420px){
   .btn-fw{white-space:normal;text-align:center}
-  .btn-watch{font-size:.85rem;padding:.35rem .7rem}
-  .fw-header__logo img{width:104px}
 }
 @media (min-width:1601px){
   .fw-hero{background:radial-gradient(ellipse at 18% 40%,#fffdf8 0%,#fff6e8 45%,#f9e8cd 100%)}

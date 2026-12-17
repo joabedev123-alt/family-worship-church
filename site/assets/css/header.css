@@ -1,45 +1,22 @@
-.fw-header{background:linear-gradient(180deg,#fdf1e3 0%,#fdf4e8 55%,#fdf9ee 100%);position:relative;z-index:30}
-.fw-header__inner{display:flex;align-items:stretch;justify-content:space-between;padding:.4rem 1rem;gap:.75rem}
-.fw-header__pastors{display:none}
-.fw-header__logo{display:block;line-height:0}
-.fw-header__logo img{width:118px;height:auto;mix-blend-mode:multiply;display:block}
-.fw-header__right{display:flex;align-items:center;gap:.6rem}
-.fw-social{display:none}
-.vdiv{display:none}
-.btn-watch{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-editorial);font-weight:500;color:var(--cream);text-decoration:none;white-space:nowrap;
+.fw-header{background:linear-gradient(180deg,#fdf1e3,#fdf6ea);position:sticky;top:0;z-index:1030;border-bottom:3px solid transparent;border-image:var(--gold-gradient-h) 1;box-shadow:0 4px 14px rgba(0,37,18,.12);padding-top:env(safe-area-inset-top)}
+.fw-header__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1rem;max-width:1600px;margin:0 auto;min-height:68px}
+.fw-header__logo{display:block;line-height:0;flex:none}
+.fw-header__logo img{width:92px;height:auto;mix-blend-mode:multiply;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.fw-header__right{display:flex;align-items:center;gap:.6rem;flex:none}
+.nb-lang{display:flex;gap:.3rem;align-items:center}
+.nb-lang a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:2px solid transparent;opacity:.65;transition:opacity .2s,border-color .2s}
+.nb-lang a:hover{opacity:1}
+.nb-lang a[aria-current="true"]{opacity:1;border-color:var(--gold-primary);background:rgba(212,165,47,.12)}
+.nb-lang .flag{width:28px;height:20px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.btn-watch{display:none;align-items:center;gap:.4rem;font-family:var(--font-editorial);font-weight:600;color:var(--cream);text-decoration:none;white-space:nowrap;
   background:linear-gradient(var(--green-primary),var(--green-darkest)) padding-box,var(--gold-gradient) border-box;border:2px solid transparent;border-radius:999px;
-  padding:.4rem .9rem;font-size:.95rem;box-shadow:0 2px 8px rgba(152,96,8,.35)}
-.btn-watch i{color:var(--gold-light)}
+  padding:.5rem 1.15rem;font-size:1rem;min-height:44px;box-shadow:0 2px 8px rgba(152,96,8,.35)}
+.btn-watch i{color:var(--gold-light);font-size:1.25rem}
 .btn-watch:hover{color:#fff;filter:brightness(1.15)}
 .fw-menu-toggle{border:2px solid var(--gold-primary);background:var(--green-darkest);color:var(--gold-light);width:44px;height:44px;border-radius:10px;font-size:1.6rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.pastor-strip{display:flex;align-items:center;gap:.8rem;background:linear-gradient(180deg,#fdf4e8,#fdf9ee);padding:0 1rem .2rem;border-bottom:1px solid rgba(195,139,24,.35)}
-.pastor-strip img{width:112px;height:auto;mix-blend-mode:multiply;flex:none}
-.pastor-strip p{margin:0;font-family:var(--font-editorial);font-weight:600;color:var(--green-heading);line-height:1.25;font-size:1.05rem}
-.pastor-strip small{display:block;font-family:var(--font-heading);letter-spacing:.3em;color:var(--gold-dark);font-size:.7rem;margin-top:.25rem}
-/* ---------- desktop: composição fiel à referência (1280px = 1u por px) ---------- */
-@media (min-width:992px){
-  .fw-header{height:calc(197*var(--u))}
-  .fw-header__inner{padding:0;height:100%;gap:0;justify-content:flex-start}
-  .fw-header__pastors{display:flex;width:calc(527*var(--u));position:relative;align-items:flex-end}
-  .fw-header__pastors>img{width:calc(258*var(--u));height:calc(197*var(--u));object-fit:cover;object-position:left top;mix-blend-mode:multiply;flex:none}
-  .pastors-text{width:calc(269*var(--u));text-align:center;align-self:flex-start;padding-top:calc(46*var(--u))}
-  .pastors-text .names{margin:0;font-family:var(--font-editorial);font-weight:600;font-size:calc(25*var(--u));line-height:calc(32*var(--u));color:var(--green-heading);padding-left:calc(0*var(--u));margin-left:calc(-6*var(--u))}
-  .pastores-label{display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u));margin-top:calc(14*var(--u));font-family:var(--font-heading);font-weight:600;letter-spacing:.3em;font-size:calc(17*var(--u));color:var(--gold-dark)}
-  .pastores-label::before,.pastores-label::after{content:"";width:calc(38*var(--u));height:2px;background:linear-gradient(90deg,transparent,var(--gold-metallic),var(--gold-dark))}
-  .pastores-label::after{transform:scaleX(-1)}
-  .fw-header__pastors::after,.fw-header__right::before{content:"";position:absolute;right:0;top:calc(40*var(--u));width:calc(3*var(--u));min-width:2px;height:calc(122*var(--u));background:var(--gold-gradient)}
-  .fw-header__logo{width:calc(330*var(--u));display:flex;align-items:center;justify-content:center;position:relative}
-  .fw-header__logo img{width:calc(280*var(--u));margin-top:calc(-2*var(--u))}
-  .fw-header__right{width:calc(423*var(--u));position:relative;padding-left:calc(21*var(--u));gap:0;align-items:center}
-  .fw-header__right::before{left:0;right:auto}
-  .fw-social{display:flex;align-items:center;gap:calc(20*var(--u));margin-top:calc(-1*var(--u))}
-  .fw-social a,.fw-social span{color:var(--green-darkest);font-size:calc(34*var(--u));line-height:1;text-decoration:none;display:inline-block}
-  .fw-social a:hover{color:var(--gold-dark)}
-  .vdiv{display:block;width:2px;height:calc(50*var(--u));background:var(--gold-gradient);margin:0 calc(16*var(--u)) 0 calc(15*var(--u))}
-  .btn-watch{width:calc(222*var(--u));height:calc(53*var(--u));justify-content:center;font-size:calc(23*var(--u));padding:0;gap:calc(8*var(--u))}
-  .btn-watch i{font-size:calc(28*var(--u))}
-  .pastor-strip,.fw-menu-toggle{display:none}
-  .fw-header__right>.btn-watch--mobile{display:none}
+@media (min-width:576px){.btn-watch{display:inline-flex}}
+@media (min-width:1200px){
+  .fw-header__inner{padding:.35rem 1.5rem;min-height:84px;gap:1.25rem}
+  .fw-header__logo img{width:112px}
+  .fw-menu-toggle{display:none}
 }
-@media (min-width:992px){.fw-header__right{padding-left:calc(21*var(--u))}}
-.fw-header__logo img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}

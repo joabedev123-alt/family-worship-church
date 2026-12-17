@@ -21,7 +21,7 @@
 .btn-fw--cream i{color:var(--green-primary);font-size:1.3em}
 .btn-fw--cream:hover{color:var(--green-darkest)}
 .hero-photo{position:relative;height:min(78vw,430px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%),linear-gradient(90deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 22%),linear-gradient(90deg,transparent 0,#000 14%);mask-composite:intersect}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:48% 50%;display:block}
 .hero-orn{position:absolute;pointer-events:none;z-index:4}
 .hero-orn--tl{left:0;top:0;width:90px;height:auto}
 .hero-orn--bl{display:none}
@@ -42,7 +42,7 @@ a.info-item:hover{background:rgba(245,207,101,.06)}
 @media (min-width:992px){
   .fw-hero__inner{display:block;height:calc(526*var(--u))}
   .hero-photo{position:absolute;right:calc(-1*(100vw - min(100vw,1600px))/2);top:0;width:calc(618*var(--u) + (100vw - min(100vw,1600px))/2);height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) calc(38*var(--u)),#000 calc(100*var(--u)));mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) calc(38*var(--u)),#000 calc(100*var(--u)))}
-  .hero-photo img{object-position:left center}
+  .hero-photo img{object-position:46% center}
   .hero-content{position:absolute;left:calc(107*var(--u));top:0;width:calc(550*var(--u));height:100%;padding:0}
   .hero-welcome{position:absolute;left:0;right:0;top:calc(32*var(--u));margin:0;font-size:calc(30*var(--u));letter-spacing:.32em;gap:calc(22*var(--u));justify-content:space-between;line-height:calc(36*var(--u));padding-left:.32em}
   .hero-welcome::before,.hero-welcome::after{flex:none;width:calc(86*var(--u));max-width:none}
@@ -80,3 +80,6 @@ a.info-item:hover{background:rgba(245,207,101,.06)}
   .info-bar__inner{flex-direction:row;flex-wrap:wrap}
   .info-item{flex:1 1 280px}
 }
+/* hero principal: banner único em largura total */
+.hero-banner{background:var(--green-darkest);line-height:0}
+.hero-banner img{display:block;width:100%;height:auto;margin:0 auto}

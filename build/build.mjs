@@ -93,28 +93,27 @@ const social = (c) => {
     : `<span role="img" aria-label="${n} (${c.t("link em breve", "link coming soon")})"><i class="bi ${ic}"></i></span>`).join("");
 };
 
+const langMini = (c, file) => `<div class="nb-lang" role="group" aria-label="Idioma / Language">
+<a href="${c.up + file}" lang="pt-BR" hreflang="pt-BR" data-lang="pt" title="Português"${c.lang === "pt" ? ' aria-current="true"' : ""}>${flagBR}<span class="visually-hidden">Português</span></a>
+<a href="${c.up + "en/" + file}" lang="en" hreflang="en" data-lang="en" title="English"${c.lang === "en" ? ' aria-current="true"' : ""}>${flagUS}<span class="visually-hidden">English</span></a></div>`;
+
 const header = (c, key, file) => `
 <a class="skip-link" href="#conteudo">${c.t("Pular para o conteúdo", "Skip to content")}</a>
 <header class="fw-header">
-  <div class="fw-header__inner page-shell">
-    <div class="fw-header__pastors">
-      <img src="${c.b}assets/images/pastors/pastores-header.webp" width="516" height="388" alt="${c.t("Rev. Edimar Cabral e Lucelia Cabral, pastores da Family Worship Church", "Rev. Edimar Cabral and Lucelia Cabral, pastors of Family Worship Church")}" decoding="async">
-      <div class="pastors-text"><p class="names">${esc(C.pastors.first)} ${c.t("e", "and")}<br>${esc(C.pastors.second)}</p><span class="pastores-label">${c.t("PASTORES", "PASTORS")}</span></div>
-    </div>
+  <div class="fw-header__inner">
     <a class="fw-header__logo" href="${c.h("index.html")}" aria-label="Family Worship Church — ${c.t("página inicial", "home page")}">
       <img src="${c.b}assets/images/branding/logo-family-worship.webp" width="560" height="374" alt="${c.t("Logotipo", "Logo")} Family Worship Church" fetchpriority="high">
     </a>
+    <nav class="fw-nav" aria-label="${c.t("Navegação principal", "Main navigation")}"><ul>
+${NAV(c).map(([h, l, k]) => `<li><a href="${c.h(h)}"${k === key ? ' aria-current="page"' : ""}>${l}</a></li>`).join("\n")}
+    </ul></nav>
     <div class="fw-header__right">
-      <div class="fw-social">${social(c)}</div><span class="vdiv" aria-hidden="true"></span>
+      ${langMini(c, file)}
       <a class="btn-watch" href="${c.h("assista-online.html")}">${c.t("Assista Online", "Watch Online")} <i class="bi bi-play-fill" aria-hidden="true"></i></a>
-      <button class="fw-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#fwMenu" aria-controls="fwMenu" aria-label="${c.t("Abrir menu", "Open menu")}"><i class="bi bi-list"></i></button>
+      <button class="fw-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#fwMenu" aria-controls="fwMenu" aria-label="${c.t("Abrir menu", "Open menu")}"><i class="bi bi-list"></i></button>
     </div>
   </div>
-  <div class="pastor-strip d-lg-none"><img src="${c.b}assets/images/pastors/pastores-header.webp" width="516" height="388" alt="" decoding="async"><p>${esc(C.pastors.first)} ${c.t("e", "and")}<br>${esc(C.pastors.second)}<small>${c.t("PASTORES", "PASTORS")}</small></p></div>
 </header>
-<nav class="fw-nav" aria-label="${c.t("Navegação principal", "Main navigation")}"><ul>
-${NAV(c).map(([h, l, k]) => `<li><a href="${c.h(h)}"${k === key ? ' aria-current="page"' : ""}>${l}</a></li>`).join("\n")}
-</ul></nav>
 <div class="offcanvas offcanvas-end fw-offcanvas" tabindex="-1" id="fwMenu" aria-labelledby="fwMenuLabel">
   <div class="offcanvas-header"><h2 class="offcanvas-title" id="fwMenuLabel">FAMILY WORSHIP CHURCH</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="${c.t("Fechar menu", "Close menu")}"></button></div>
   <div class="offcanvas-body"><ul>${NAV(c).map(([h, l, k]) => `<li><a href="${c.h(h)}"${k === key ? ' aria-current="page"' : ""}>${l}</a></li>`).join("")}
@@ -196,7 +195,7 @@ ${cur ? `<meta property="og:url" content="${cur}">` : ""}${ogImg ? `<meta proper
 <link rel="icon" href="${c.b}assets/images/branding/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${c.b}assets/fonts/cinzel-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${c.b}assets/fonts/playfair-display-normal.woff2" as="font" type="font/woff2" crossorigin>
-${key === "home" ? `<link rel="preload" as="image" href="${c.b}assets/images/hero/cruz-nascer-do-sol.webp" fetchpriority="high">` : ""}
+${key === "home" ? `<link rel="preload" as="image" href="${c.b}assets/images/hero/feliz-natal.webp" fetchpriority="high">` : ""}
 <link rel="stylesheet" href="${c.b}assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="${c.b}assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="stylesheet" href="${c.b}assets/css/site.min.css">
@@ -243,22 +242,9 @@ const creedList = (c) => `<div class="creed">${K.creed.map((it, i) => { const [t
 function homeBody(c) {
   const w = K.welcome[c.lang];
   return `
-<section class="fw-hero" aria-label="${c.t("Boas-vindas", "Welcome")}">
-  <div class="fw-hero__inner page-shell">
-    ${ornTL}
-    <div class="hero-content">
-      <p class="hero-welcome">WELCOME TO</p>
-      <h1 class="hero-title" aria-label="Family Worship Church"><span class="hero-title-family">FAMILY</span><span class="hero-title-worship">WORSHIP</span><span class="hero-church">CHURCH</span></h1>
-      ${leaf()}
-      <p class="hero-tagline">${c.t("Um lugar para adorar, crescer na fé<br>e viver em família.", "A place to worship, grow in faith<br>and live as a family.")}</p>
-      <div class="hero-actions">
-        <a class="btn-fw btn-fw--green" href="${c.h("assista-online.html")}"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>${c.t("Assistir ao Culto Online", "Watch Service Online")}</a>
-        <a class="btn-fw btn-fw--cream" href="${c.h("cultos-e-eventos.html")}"><i class="bi bi-calendar3" aria-hidden="true"></i>${c.t("Ver Programação", "View Schedule")}</a>
-      </div>
-    </div>
-    <div class="hero-photo"><img src="${c.b}assets/images/hero/cruz-nascer-do-sol.webp" width="618" height="526" alt="${c.t("Cruz de madeira sobre as rochas ao nascer do sol, com montanhas ao fundo", "Wooden cross on the rocks at sunrise, with mountains in the background")}" fetchpriority="high" decoding="async"></div>
-    ${ornBL}${ornB}
-  </div>
+<section class="hero-banner" aria-label="${c.t("Boas-vindas", "Welcome")}">
+  <h1 class="visually-hidden">Family Worship Church — ${c.t("Um lugar para adorar, crescer na fé e viver em família.", "A place to worship, grow in faith and live as a family.")}</h1>
+  <img src="${c.b}assets/images/hero/feliz-natal.webp" width="1672" height="941" alt="${c.t("Feliz Natal da Family Worship Church — “Hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.” Lucas 2:11", "Merry Christmas from Family Worship Church — Luke 2:11")}" fetchpriority="high" decoding="async">
 </section>
 ${infoBar(c)}
 
