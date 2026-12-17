@@ -19,6 +19,12 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQ}`;
 const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQ}`;
 const mapsEmbed = `https://www.google.com/maps?q=${mapsQ}&output=embed`;
 const SITE = C.siteUrl ? C.siteUrl.replace(/\/$/, "") : null;
+const smsHref = C.contact.phone ? "sms:+1" + C.contact.phone.replace(/\D/g, "") : null;
+const contactBtns = (c) => [
+  telHref ? btn(telHref, c.t("Ligar", "Call"), "green", "bi-telephone-fill") : "",
+  smsHref ? btn(smsHref, c.t("Enviar Mensagem de Texto", "Send a Text Message"), "cream", "bi-chat-dots-fill") : "",
+  C.contact.email ? btn("mailto:" + esc(C.contact.email), c.t("Enviar E-mail", "Send Email"), "cream", "bi-envelope-fill") : "",
+].join("");
 const telHref = C.contact.phone ? "tel:+1" + C.contact.phone.replace(/\D/g, "") : null;
 
 /* ---------- contexto por idioma ---------- */
@@ -281,7 +287,7 @@ ${infoBar(c)}
     <span class="eyebrow">${c.t("Pastores", "Pastors")}</span>
     <h2 class="sec-title">${c.t("Conheça nossos pastores.", "Meet our pastors.")}</h2>${rule}
     <p style="font-family:var(--font-editorial);font-size:1.6rem;line-height:1.4;margin:0 0 1rem">${esc(C.pastors.first)}<br>${esc(C.pastors.second)}</p>
-    <p>${esc(K.pastorsBio[c.lang])}</p>
+    <p>${esc(K.pastorsBio[c.lang])}</p><p>${esc(K.luceliaBio[c.lang])}</p>
     <div class="btn-row">${btn(c.h("quem-somos.html") + "#pastores", c.t("Conheça Nossa Liderança", "Meet Our Leadership"), "cream", "bi-arrow-right")}</div>
   </div></div></div></section>
 
@@ -376,7 +382,7 @@ def({ file: "quem-somos.html", key: "quem",
   <div class="reveal">${pastorFrame(c)}</div>
   <div class="reveal"><span class="eyebrow">${c.t("Nossa liderança", "Our leadership")}</span><h2 class="sec-title">${c.t("Conheça nossos pastores.", "Meet our pastors.")}</h2>${rule}
     <p style="font-family:var(--font-editorial);font-size:1.6rem;line-height:1.4">${esc(C.pastors.first)}<br>${esc(C.pastors.second)}</p>
-    <p>${esc(K.pastorsBio[c.lang])}</p></div></div></div></section>
+    <p>${esc(K.pastorsBio[c.lang])}</p><p>${esc(K.luceliaBio[c.lang])}</p></div></div></div></section>
 <section class="sec sec--cream" id="credo"><div class="wrap"><div class="center reveal">${heading(c.t("No que cremos", "What we believe"), c.t("Nosso Credo", "Our Creed"), esc(K.creedIntro[c.lang]))}</div>
   <div class="reveal">${creedList(c)}</div></div></section>
 <section class="sec sec--cream2"><div class="wrap center reveal">${heading(c.t("Acolhimento", "Welcome"), c.t("Você e sua família são muito bem-vindos!", "You and your family are very welcome!"), c.t("Venha como você está. Teremos alegria em receber você em nossos cultos.", "Come as you are. We would be glad to welcome you at our services."))}</div></section>
@@ -487,7 +493,7 @@ def({ file: "contato.html", key: "contato",
   <div class="reveal"><h2 class="sec-title">${esc(C.name)}</h2>${rule}
     <ul class="contact-list"><li><i class="bi bi-geo-alt-fill"></i><address class="m-0">${esc(A.street)}<br>${esc(A.city)}, ${esc(A.state)} ${esc(A.zipCode)}<br>${esc(A.country)}</address></li>
     <li><i class="bi bi-clock"></i><span>${esc(svcName(c))}<br>${esc(svcLabel(c))}</span></li>${ch.join("")}</ul>
-    <div class="btn-row">${btnExt(dirUrl, c.t("Traçar Minha Rota", "Get Directions"), "green", "bi-geo-alt-fill")}</div>
+    <div class="btn-row">${btnExt(dirUrl, c.t("Traçar Minha Rota", "Get Directions"), "green", "bi-geo-alt-fill")}${contactBtns(c)}</div>
     <iframe class="map-embed mt-4" title="${c.t("Mapa", "Map")} — ${esc(C.name)}" src="${mapsEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   <form class="fw-form reveal" data-fw-form="contact" novalidate><h2 class="h4 mb-3">${c.t("Envie uma mensagem", "Send a message")}</h2>
     <div class="hp-field" aria-hidden="true"><label>Site<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

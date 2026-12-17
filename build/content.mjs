@@ -68,6 +68,10 @@ export const content = {
     pt: "Rev. Edimar Cabral é Pastor da Family Worship Church, em Kansas City, EUA. Bacharel e pós-graduado em Teologia, pós-graduado em Educação, com formação em Oratória e Ética, é escritor e membro da CONFRADEB-EUA.",
     en: "Rev. Edimar Cabral is Pastor of Family Worship Church in Kansas City, USA. He holds a bachelor's degree and a postgraduate degree in Theology and a postgraduate degree in Education, has training in Public Speaking and Ethics, and is an author and a member of CONFRADEB-USA.",
   },
+  luceliaBio: {
+    pt: "Lucelia Cabral é palestrante e criadora do Casa de Debora’s, uma equipe de mulheres voltada à restauração de mulheres, ajudando-as a recuperar seus valores éticos e espirituais. É membro da Family Worship Church.",
+    en: "Lucelia Cabral is a speaker and the founder of Casa de Debora’s, a team of women dedicated to the restoration of women, helping them recover their ethical and spiritual values. She is a member of Family Worship Church.",
+  },
   tithes: {
     verse: {
       pt: "“Cada um contribua segundo propôs no seu coração, não com tristeza, nem por necessidade; porque Deus ama a quem dá com alegria.”",

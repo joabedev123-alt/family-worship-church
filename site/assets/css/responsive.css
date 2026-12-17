@@ -48,3 +48,8 @@ body{-webkit-tap-highlight-color:rgba(212,165,47,.25)}
   .verse-ref{white-space:normal}
   .gold-rule svg{width:60px}
 }
+/* textos longos (e-mail, botões) nunca cortam */
+.contact-list a,.contact-list li,.info-item,.pay-card,.fw-footer a{overflow-wrap:anywhere;word-break:normal}
+.contact-list li{min-width:0}
+.btn-fw,.btn-watch{overflow-wrap:anywhere;text-align:center}
+@media (max-width:420px){.hero-tagline br{display:none}.hero-tagline{text-wrap:balance}}
