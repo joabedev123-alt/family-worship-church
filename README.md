@@ -3,6 +3,7 @@
 Site estático multipáginas (HTML5 + CSS + JS + Bootstrap 5 / Bootstrap Icons locais).
 
 - **Publicar:** envie a pasta `site/` para qualquer hospedagem estática (Vercel, Netlify, Apache etc.).
+- **Idiomas:** português na raiz e inglês em `/en`. O visitante troca pelas bandeiras do rodapé (e do menu mobile); a escolha fica salva. Textos institucionais bilíngues: `build/content.mjs`.
 - **Editar conteúdo:** `site/assets/js/config.js` (valores `null`/vazios não aparecem no site) e depois `node build/build.mjs`.
 - **Estrutura:** `build/build.mjs` gera todas as páginas (header, navbar, rodapé compartilhados), `sitemap.xml`, `robots.txt` e os bundles `site.min.css` / `site.min.js`. Os CSS por módulo estão em `site/assets/css/`.
 - **Páginas:** Home, Quem Somos, Nossa Visão, Ministérios (+ página por ministério cadastrado), Cultos e Eventos (+ página por evento), Pedidos de Oração, Ofertas, Contato, Assista Online, Galeria, Política de Privacidade, 404.
@@ -16,7 +17,7 @@ Testes automatizados (Playwright + Chrome): sem overflow horizontal, sem erros d
 - `images/pastors/pastores-header.webp`, `images/branding/logo-family-worship.webp`, `images/hero/cruz-nascer-do-sol.webp` são **recortes da imagem de referência** (1280px; baixa resolução, fundo creme em vez de transparente). Substituir por PNG/WebP transparente do logotipo e dos pastores, e pela foto original da cruz (mantenha os mesmos nomes ou ajuste `build.mjs`).
 - Seções de fotos da igreja/galeria exibem molduras "em breve"; a foto da cruz é usada provisoriamente em algumas seções.
 
-## Pendências (config.js)
+## Pendências (config.js / content.mjs)
 Redes sociais, canal/vídeos do YouTube, telefone/WhatsApp/e-mail, textos oficiais (história, missão, visão, valores, biografias), ministérios, eventos, galeria, ofertas (provedor/URL), **endpoint dos formulários** (`forms.endpoint`) e domínio (`siteUrl`, usado em canonical/Open Graph/sitemap — hoje o sitemap usa `https://DOMINIO-PENDENTE`).
 
 ## Formulários e segurança

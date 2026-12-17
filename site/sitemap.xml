@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://DOMINIO-PENDENTE/</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/quem-somos</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/nossa-visao</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/ministerios</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/cultos-e-eventos</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/pedidos-de-oracao</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/ofertas</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/contato</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/assista-online</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/galeria</loc></url>
-  <url><loc>https://DOMINIO-PENDENTE/politica-de-privacidade</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://DOMINIO-PENDENTE/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/quem-somos</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/quem-somos"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/quem-somos"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/quem-somos</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/quem-somos"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/quem-somos"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/nossa-visao</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/nossa-visao"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/nossa-visao"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/nossa-visao</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/nossa-visao"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/nossa-visao"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/ministerios</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/ministerios"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/ministerios"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/ministerios</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/ministerios"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/ministerios"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/cultos-e-eventos</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/cultos-e-eventos"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/cultos-e-eventos"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/cultos-e-eventos</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/cultos-e-eventos"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/cultos-e-eventos"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/pedidos-de-oracao</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/pedidos-de-oracao"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/pedidos-de-oracao"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/pedidos-de-oracao</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/pedidos-de-oracao"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/pedidos-de-oracao"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/ofertas</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/ofertas"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/ofertas"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/ofertas</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/ofertas"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/ofertas"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/contato</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/contato"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/contato"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/contato</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/contato"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/contato"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/assista-online</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/assista-online"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/assista-online"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/assista-online</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/assista-online"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/assista-online"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/galeria</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/galeria"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/galeria"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/galeria</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/galeria"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/galeria"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/politica-de-privacidade</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/politica-de-privacidade"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/politica-de-privacidade"/></url>
+  <url><loc>https://DOMINIO-PENDENTE/en/politica-de-privacidade</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="https://DOMINIO-PENDENTE/politica-de-privacidade"/><xhtml:link rel="alternate" hreflang="en" href="https://DOMINIO-PENDENTE/en/politica-de-privacidade"/></url>
 </urlset>
