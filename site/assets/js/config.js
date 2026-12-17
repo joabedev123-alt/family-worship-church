@@ -18,7 +18,16 @@ const churchConfig = {
   siteUrl: null,
   /* Textos institucionais bilíngues (história, missão, visão, credo...) ficam em build/content.mjs */
   ministries: [], /* [{slug, name, summary, goal, audience, leaders, schedule, activities, how, photo}] */
-  events: [],     /* [{slug, title, date:"2027-01-15", time:"19:00", description, location, photo}] */
+  events: [{
+    slug: "feliz-natal",
+    title: "Feliz Natal", titleEn: "Merry Christmas",
+    date: "", time: "",
+    description: "Que o nascimento de Jesus renove em nós a esperança, fortaleça a nossa fé e encha os nossos corações de paz, amor e alegria.",
+    descriptionEn: "May the birth of Jesus renew our hope, strengthen our faith and fill our hearts with peace, love and joy.",
+    verse: "“Hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.” — Lucas 2:11",
+    verseEn: "“Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.” — Luke 2:11",
+    photo: "assets/images/hero/feliz-natal-card.webp", photoFull: "assets/images/hero/feliz-natal.webp"
+  }], /* [{slug, title, date:"2027-01-15", time:"19:00", description, location, photo}] — data e horário só quando confirmados */
   gallery: [],    /* [{src, alt, category}] — somente fotos autorizadas */
   languages: { default: "pt-BR", englishEnabled: true },
   agency: { name: "CAMALY", url: "https://camaly.com.br/" }

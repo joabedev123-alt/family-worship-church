@@ -195,7 +195,7 @@ ${cur ? `<meta property="og:url" content="${cur}">` : ""}${ogImg ? `<meta proper
 <link rel="icon" href="${c.b}assets/images/branding/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${c.b}assets/fonts/cinzel-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${c.b}assets/fonts/playfair-display-normal.woff2" as="font" type="font/woff2" crossorigin>
-${key === "home" ? `<link rel="preload" as="image" href="${c.b}assets/images/hero/feliz-natal.webp" fetchpriority="high">` : ""}
+${key === "home" ? `<link rel="preload" as="image" href="${c.b}assets/images/hero/cruz-nascer-do-sol.webp" fetchpriority="high">` : ""}
 <link rel="stylesheet" href="${c.b}assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="${c.b}assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="stylesheet" href="${c.b}assets/css/site.min.css">
@@ -242,10 +242,28 @@ const creedList = (c) => `<div class="creed">${K.creed.map((it, i) => { const [t
 function homeBody(c) {
   const w = K.welcome[c.lang];
   return `
-<section class="hero-banner" aria-label="${c.t("Boas-vindas", "Welcome")}">
-  <h1 class="visually-hidden">Family Worship Church — ${c.t("Um lugar para adorar, crescer na fé e viver em família.", "A place to worship, grow in faith and live as a family.")}</h1>
-  <img src="${c.b}assets/images/hero/feliz-natal.webp" width="1672" height="941" alt="${c.t("Feliz Natal da Family Worship Church — “Hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.” Lucas 2:11", "Merry Christmas from Family Worship Church — Luke 2:11")}" fetchpriority="high" decoding="async">
+<div class="hero-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="${c.t("Destaques", "Highlights")}">
+<section class="fw-hero hero-slide is-active" aria-label="${c.t("Boas-vindas", "Welcome")}">
+  <div class="fw-hero__inner page-shell">
+    ${ornTL}
+    <div class="hero-content">
+      <p class="hero-welcome">WELCOME TO</p>
+      <h1 class="hero-title" aria-label="Family Worship Church"><span class="hero-title-family">FAMILY</span><span class="hero-title-worship">WORSHIP</span><span class="hero-church">CHURCH</span></h1>
+      ${leaf()}
+      <p class="hero-tagline">${c.t("Um lugar para adorar, crescer na fé<br>e viver em família.", "A place to worship, grow in faith<br>and live as a family.")}</p>
+      <div class="hero-actions">
+        <a class="btn-fw btn-fw--green" href="${c.h("assista-online.html")}"><i class="bi bi-play-circle-fill" aria-hidden="true"></i>${c.t("Assistir ao Culto Online", "Watch Service Online")}</a>
+        <a class="btn-fw btn-fw--cream" href="${c.h("cultos-e-eventos.html")}"><i class="bi bi-calendar3" aria-hidden="true"></i>${c.t("Ver Programação", "View Schedule")}</a>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="${c.b}assets/images/hero/cruz-nascer-do-sol.webp" width="618" height="526" alt="${c.t("Cruz de madeira sobre as rochas ao nascer do sol, com montanhas ao fundo", "Wooden cross on the rocks at sunrise, with mountains in the background")}" fetchpriority="high" decoding="async"></div>
+    ${ornBL}${ornB}
+  </div>
 </section>
+<section class="hero-banner hero-slide" aria-label="${c.t("Feliz Natal", "Merry Christmas")}" aria-hidden="true">
+  <img src="${c.b}assets/images/hero/feliz-natal.webp" width="1672" height="941" alt="${c.t("Feliz Natal da Family Worship Church — “Hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.” Lucas 2:11", "Merry Christmas from Family Worship Church — Luke 2:11")}" decoding="async">
+</section>
+</div>
 ${infoBar(c)}
 
 <section class="sec sec--cream" id="bem-vindo"><div class="wrap"><div class="split">
@@ -395,7 +413,10 @@ for (const m of C.ministries) {
   <div class="reveal">${m.photo ? `<div class="frame-gold"><img src="${c.b}${esc(m.photo)}" alt="${esc(m.name)}"></div>` : slot("bi-camera", c.t("Fotografia do ministério", "Ministry photo"))}</div></div></div></section>` });
 }
 
-const evCard = (c, e) => `<article class="fw-card"><div class="fw-card__body"><h3>${esc(e.title)}</h3><p><i class="bi bi-calendar-event me-1"></i>${esc(e.date)}${e.time ? ` · ${esc(e.time)}` : ""}</p><p>${esc(e.description || "")}</p><div class="mt-auto">${btn(c.h(`cultos-e-eventos/${esc(e.slug)}.html`), c.t("Detalhes", "Details"), "cream", "bi-arrow-right")}</div></div></article>`;
+const evT = (c, e) => (c.lang === "en" && e.titleEn) || e.title;
+const evD = (c, e) => (c.lang === "en" && e.descriptionEn) || e.description || "";
+const evWhen = (e) => (e.date || e.time) ? `<p><i class="bi bi-calendar-event me-1"></i>${esc(e.date)}${e.date && e.time ? " · " : ""}${esc(e.time || "")}</p>` : "";
+const evCard = (c, e) => `<article class="fw-card">${e.photo ? `<img class="fw-card__img" src="${c.b}${esc(e.photo)}" width="1000" height="563" alt="${esc(evT(c, e))}" loading="lazy" decoding="async">` : ""}<div class="fw-card__body"><h3>${esc(evT(c, e))}</h3>${evWhen(e)}<p>${esc(evD(c, e))}</p><div class="mt-auto">${btn(c.h(`cultos-e-eventos/${esc(e.slug)}.html`), c.t("Detalhes", "Details"), "cream", "bi-arrow-right")}</div></div></article>`;
 def({ file: "cultos-e-eventos.html", key: "cultos",
   title: ["Cultos e Eventos | Family Worship Church", "Services & Events | Family Worship Church"],
   desc: ["Culto de Celebração aos domingos, às 6:30 PM, em Olathe, Kansas. Veja a programação da Family Worship Church.", "Celebration Service on Sundays at 6:30 PM in Olathe, Kansas. See the Family Worship Church schedule."],
@@ -410,9 +431,9 @@ def({ file: "cultos-e-eventos.html", key: "cultos",
   ${C.events.length ? `<div class="cards">${C.events.map((e) => evCard(c, e)).join("")}</div>` : `<div class="empty-state"><i class="bi bi-calendar3"></i>${c.t("Em breve, novas programações serão disponibilizadas.", "Soon, new schedules will be announced.")}</div>`}</div></section>${visitCta(c)}` });
 
 for (const e of C.events) {
-  def({ file: `cultos-e-eventos/${e.slug}.html`, depth: 1, key: "cultos", title: [`${e.title} | Cultos e Eventos | Family Worship Church`, `${e.title} | Services & Events | Family Worship Church`], desc: [e.description || e.title, e.description || e.title],
-    body: (c) => `${pageHero(c, esc(e.title), `${esc(e.date)}${e.time ? " · " + esc(e.time) : ""}`, [[c.t("Cultos e Eventos", "Services & Events"), "cultos-e-eventos.html"], [esc(e.title)]])}
-<section class="sec sec--cream"><div class="wrap prose reveal"><p>${esc(e.description || "")}</p><p><i class="bi bi-geo-alt-fill text-gold"></i> ${esc(e.location || addrLine)}</p>
+  def({ file: `cultos-e-eventos/${e.slug}.html`, depth: 1, key: "cultos", title: [`${e.title} | Cultos e Eventos | Family Worship Church`, `${e.titleEn || e.title} | Services & Events | Family Worship Church`], desc: [e.description || e.title, e.descriptionEn || e.description || e.title],
+    body: (c) => `${pageHero(c, esc(evT(c, e)), [e.date, e.time].filter(Boolean).map(esc).join(" · "), [[c.t("Cultos e Eventos", "Services & Events"), "cultos-e-eventos.html"], [esc(evT(c, e))]])}
+<section class="sec sec--cream"><div class="wrap prose reveal">${e.photoFull ? `<img class="ev-full" src="${c.b}${esc(e.photoFull)}" width="1672" height="941" alt="${esc(evT(c, e))}" decoding="async">` : ""}<p>${esc(evD(c, e))}</p>${e.verse ? `<p><em>${esc((c.lang === "en" && e.verseEn) || e.verse)}</em></p>` : ""}<p><i class="bi bi-geo-alt-fill text-gold"></i> ${esc(e.location || addrLine)}</p>
 <div class="btn-row">${btnExt(dirUrl, c.t("Como Chegar", "Get Directions"), "green", "bi-geo-alt-fill")}${btn(c.h("cultos-e-eventos.html"), c.t("Voltar à programação", "Back to schedule"), "cream", "bi-arrow-left")}</div></div></section>` });
 }
 
@@ -553,6 +574,6 @@ let css = "";
 for (const f of cssOrder) { const p = path.join(site, "assets/css", f + ".css"); if (fs.existsSync(p)) css += fs.readFileSync(p, "utf8") + "\n"; }
 css = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*([{};,>])\s*/g, "$1").replace(/:\s+/g, ":").replace(/\s{2,}/g, " ").replace(/;}/g, "}");
 write("assets/css/site.min.css", css);
-const jsOrder = ["config", "main", "navigation", "forms", "events", "gallery", "language"];
+const jsOrder = ["config", "main", "navigation", "forms", "events", "gallery", "hero", "language"];
 write("assets/js/site.min.js", jsOrder.map((f) => fs.readFileSync(path.join(site, "assets/js", f + ".js"), "utf8")).join("\n;\n") + "\n;document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});\n");
 console.log(`OK — ${out.length} arquivos gerados em /site`);

@@ -80,6 +80,27 @@ a.info-item:hover{background:rgba(245,207,101,.06)}
   .info-bar__inner{flex-direction:row;flex-wrap:wrap}
   .info-item{flex:1 1 280px}
 }
-/* hero principal: banner único em largura total */
-.hero-banner{background:var(--green-darkest);line-height:0}
-.hero-banner img{display:block;width:100%;height:auto;margin:0 auto}
+/* hero principal: banner inteiro dentro da tela (abaixo da navbar fixa) */
+.hero-banner{background:radial-gradient(ellipse at center,#0b4a26,#002512 75%);line-height:0;display:flex;justify-content:center}
+.hero-banner img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 92px);max-height:calc(100svh - 92px);margin:0 auto}
+@media (max-width:1199px){.hero-banner img{max-height:calc(100vh - 78px);max-height:calc(100svh - 78px)}}
+/* barra de informações: seção própria, separada do banner, com cartões e ícones compactos */
+.info-bar{background:linear-gradient(180deg,#fdf1e3,#fdf6ea);border:0;padding:1.6rem 1rem;z-index:1}
+.info-bar .info-bar__inner{display:grid;grid-template-columns:1fr;gap:.9rem;max-width:1140px;margin:0 auto;height:auto;padding:0}
+@media (min-width:768px){.info-bar .info-bar__inner{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
+.info-bar .info-item:nth-child(n){width:auto;height:auto;min-height:84px;padding:.9rem 1.1rem;gap:.9rem;border:1px solid var(--gold-primary);border-radius:14px;background:linear-gradient(180deg,#073b20,#022a15);box-shadow:0 4px 14px rgba(0,37,18,.18)}
+.info-bar .info-item::before{display:none!important}
+.info-bar .info-item:nth-child(n) i{font-size:1.9rem;width:2.1rem;flex:none}
+.info-bar .info-addr{font-size:.95rem;line-height:1.35}
+.info-bar .info-serv{font-size:1rem;line-height:1.4}
+.info-bar .info-join strong{font-size:1.05rem;line-height:1.3}
+.info-bar .info-join span{font-size:.9rem;line-height:1.35}
+.info-bar a.info-item:hover{filter:brightness(1.15);background:linear-gradient(180deg,#073b20,#022a15)}
+/* carrossel do hero (2 slides, troca a cada 3 s) */
+.hero-carousel{display:grid;position:relative;background:#002512}
+.hero-carousel>.hero-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.hero-carousel>.hero-slide.is-active{opacity:1;visibility:visible;transition:opacity .9s ease}
+.hero-carousel>.hero-banner{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#0b4a26,#002512 75%)}
+.hero-carousel .hero-banner img{width:100%;max-width:100%;height:auto;max-height:none}
+@media (min-width:992px){.hero-carousel .hero-banner img{width:auto;height:calc(526*var(--u));max-height:none}}
+@media (prefers-reduced-motion:reduce){.hero-carousel>.hero-slide{transition:none}}
