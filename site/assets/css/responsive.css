@@ -33,7 +33,7 @@ body{-webkit-tap-highlight-color:rgba(212,165,47,.25)}
 }
 @media (max-width:991px) and (min-width:600px){.hero-actions .btn-fw{width:auto}}
 .split>*,.cards>*,.pay-grid>*{min-width:0}
-.pastor-frame img{width:100%;max-width:340px}
+.pastor-frame img{width:100%;max-width:100%}
 @media (max-width:991px){
   .btn-fw{white-space:normal;line-height:1.25;padding-top:.6rem;padding-bottom:.6rem}
   .fw-footer a,.contact-list a,.breadcrumb a{display:inline-flex;align-items:center;min-height:44px}

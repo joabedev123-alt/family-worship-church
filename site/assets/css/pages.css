@@ -22,3 +22,5 @@
 .cards:has(>.fw-card:only-child){display:flex;justify-content:center}.cards>.fw-card:only-child{width:100%}
 .church-photo{display:block;width:100%;height:auto;aspect-ratio:1272/540;object-fit:cover;border-radius:6px}
 @media (max-width:991px){.church-photo{aspect-ratio:16/9}}
+.pastor-frame{padding:0;background:none;line-height:0}
+.pastor-frame img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;mix-blend-mode:normal;margin:0}

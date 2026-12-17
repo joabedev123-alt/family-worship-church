@@ -55,9 +55,9 @@ a.info-item:hover{background:rgba(245,207,101,.06)}
   .hero-leaf{position:absolute;left:calc(100*var(--u));top:calc(283*var(--u));width:calc(340*var(--u));margin:0}
   .hero-tagline{position:absolute;left:calc(-10*var(--u));right:calc(-10*var(--u));top:calc(324*var(--u));margin:0;max-width:none;font-size:calc(31*var(--u));line-height:calc(35*var(--u))}
   .hero-actions{position:absolute;left:calc(-7*var(--u));top:calc(417*var(--u));flex-direction:row;gap:calc(23*var(--u));align-items:flex-start;justify-content:flex-start}
-  .btn-fw{height:calc(55*var(--u));min-height:0;font-size:calc(22*var(--u));padding:0;border-radius:calc(16*var(--u));gap:calc(12*var(--u))}
-  .btn-fw--green{width:calc(318*var(--u))}
-  .btn-fw--cream{width:calc(273*var(--u))}
+  .hero-actions .btn-fw{height:calc(55*var(--u));min-height:0;font-size:calc(22*var(--u));padding:0;border-radius:calc(16*var(--u));gap:calc(12*var(--u))}
+  .hero-actions .btn-fw--green{width:calc(318*var(--u))}
+  .hero-actions .btn-fw--cream{width:calc(273*var(--u))}
   .hero-orn--tl{width:calc(150*var(--u))}
   .hero-orn--bl{display:block;left:0;bottom:0;width:calc(720*var(--u));height:auto}
   .hero-orn--b{display:none}

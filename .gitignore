@@ -5,3 +5,5 @@ node_modules/
 .vercel
 .env*
 imagem da igreja.jpeg
+build/*.zip
+foto nova.jpeg
